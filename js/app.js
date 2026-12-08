@@ -71,8 +71,9 @@ function renderPortfolio() {
   document.getElementById("services-title").textContent = data.servicesSection.title;
   document.getElementById("services-grid").innerHTML = data.servicesSection.items
     .map(
-      (s) => `
+      (s, i) => `
       <div class="service-card">
+        <span class="service-num">0${i + 1}</span>
         <h3>${s.title}</h3>
         <p>${s.description}</p>
       </div>
@@ -100,47 +101,55 @@ function renderPortfolio() {
   document.getElementById("footer-text").textContent = data.footer;
 }
 
-function renderProjects() {
+function buildProjectCard(project, isFeatured) {
   const labels = PORTFOLIO_DATA[currentLang].projectsSection;
-  const grid = document.getElementById("projects-grid");
+  const text = project[currentLang];
+
+  const thumbHtml = project.image
+    ? `<img src="${project.image}" alt="${text.title}" loading="lazy" />`
+    : `<span class="project-placeholder">${text.title}</span>`;
+
+  const liveLink = project.liveUrl
+    ? `<a href="${project.liveUrl}" target="_blank" rel="noopener">${labels.viewLive}</a>`
+    : "";
+
+  const repoLink = project.repoUrl
+    ? `<a href="${project.repoUrl}" target="_blank" rel="noopener">${labels.viewCode}</a>`
+    : "";
+
+  return `
+    <article class="project-card ${isFeatured ? "is-featured" : ""}">
+      <div class="project-thumb">${thumbHtml}</div>
+      <div class="project-body">
+        ${isFeatured ? `<span class="featured-badge">${labels.featuredTag || "DESTACADO"}</span>` : ""}
+        <div class="project-meta">
+          <span class="project-category">${text.categoryLabel}</span>
+        </div>
+        <h3>${text.title}</h3>
+        <p>${text.description}</p>
+        <div class="tech-tags">
+          ${project.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+        </div>
+        ${liveLink || repoLink ? `<div class="project-links">${liveLink}${repoLink}</div>` : ""}
+      </div>
+    </article>
+  `;
+}
+
+function renderProjects() {
+  const featuredGrid = document.getElementById("featured-grid");
+  const regularGrid = document.getElementById("projects-grid");
 
   const filtered =
     currentFilter === "all"
       ? PORTFOLIO_DATA.projects
       : PORTFOLIO_DATA.projects.filter((p) => p.category === currentFilter);
 
-  grid.innerHTML = filtered
-    .map((project) => {
-      const text = project[currentLang];
+  const featured = filtered.filter((p) => p.featured);
+  const regular = filtered.filter((p) => !p.featured);
 
-      const thumbHtml = project.image
-        ? `<img src="${project.image}" alt="${text.title}" loading="lazy" />`
-        : `<span class="project-placeholder">${text.title}</span>`;
-
-      const liveLink = project.liveUrl
-        ? `<a href="${project.liveUrl}" target="_blank" rel="noopener">${labels.viewLive}</a>`
-        : "";
-
-      const repoLink = project.repoUrl
-        ? `<a href="${project.repoUrl}" target="_blank" rel="noopener">${labels.viewCode}</a>`
-        : "";
-
-      return `
-        <article class="project-card">
-          <div class="project-thumb">${thumbHtml}</div>
-          <div class="project-body">
-            <span class="project-category">${text.categoryLabel}</span>
-            <h3>${text.title}</h3>
-            <p>${text.description}</p>
-            <div class="tech-tags">
-              ${project.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
-            </div>
-            ${liveLink || repoLink ? `<div class="project-links">${liveLink}${repoLink}</div>` : ""}
-          </div>
-        </article>
-      `;
-    })
-    .join("");
+  featuredGrid.innerHTML = featured.map((p) => buildProjectCard(p, true)).join("");
+  regularGrid.innerHTML = regular.map((p) => buildProjectCard(p, false)).join("");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
