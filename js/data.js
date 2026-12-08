@@ -17,7 +17,7 @@ const PORTFOLIO_DATA = {
       tags: ["JavaScript", "Firebase", "Mercado Pago", "Android"],
       liveUrl: "https://www.tupymeonline.cl",
       repoUrl: "",
-      image: "",
+      images: [], // Ej: ["assets/img/tupyme-1.png", "assets/img/tupyme-2.png"]
       es: {
         title: "TuPymeOnline",
         categoryLabel: "Plataforma SaaS & App Android",
@@ -35,7 +35,7 @@ const PORTFOLIO_DATA = {
       tags: ["HTML/CSS/JS", "Firebase", "QR Dinámico", "SaaS"],
       liveUrl: "https://www.citafacil.cl",
       repoUrl: "",
-      image: "",
+      images: [],
       es: {
         title: "CitaFácil",
         categoryLabel: "SaaS de Agendamiento",
@@ -53,7 +53,7 @@ const PORTFOLIO_DATA = {
       tags: ["HTML/CSS/JS", "Landing Page", "Gestión de Leads"],
       liveUrl: "",
       repoUrl: "",
-      image: "",
+      images: [],
       es: {
         title: "Sinergia Asesores",
         categoryLabel: "Web Corporativa & CRM de Leads",
@@ -71,7 +71,7 @@ const PORTFOLIO_DATA = {
       tags: ["JavaScript", "Procesamiento Media", "Vercel"],
       liveUrl: "https://fileconverter.blog",
       repoUrl: "",
-      image: "",
+      images: [],
       es: {
         title: "FileConverter",
         categoryLabel: "Herramienta Web Multiformato",
@@ -89,7 +89,7 @@ const PORTFOLIO_DATA = {
       tags: ["PWA", "JavaScript", "Chart.js", "GitHub Pages"],
       liveUrl: "https://martgonzez.github.io/Fitness-app/",
       repoUrl: "https://github.com/MartGonzez/Fitness-app",
-      image: "",
+      images: [],
       es: {
         title: "FitHome PWA",
         categoryLabel: "Progressive Web App",
@@ -107,7 +107,7 @@ const PORTFOLIO_DATA = {
       tags: ["JavaScript", "EmulatorJS", "UI Custom"],
       liveUrl: "",
       repoUrl: "https://github.com/MartGonzez",
-      image: "",
+      images: [],
       es: {
         title: "Emulador Multi-Consola Web",
         categoryLabel: "Aplicación Web Retro",
