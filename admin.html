@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor de Portafolio | Martín Garriga</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <strong>Editor de Portafolio</strong>
+      <span class="hint">Edita los campos y descarga <code>js/data.js</code> para subirlo a GitHub</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="lang-tabs">
+        <button id="edit-lang-es" class="tab-btn active" onclick="switchEditLang('es')">Editando: Español</button>
+        <button id="edit-lang-en" class="tab-btn" onclick="switchEditLang('en')">Editando: English</button>
+      </div>
+      <button class="btn btn-secondary" onclick="resetChanges()">Restaurar original</button>
+      <button class="btn btn-primary" onclick="downloadDataFile()">⬇ Descargar data.js</button>
+    </div>
+  </header>
+
+  <!-- Pantalla dividida: Formulario a la izquierda / Preview real a la derecha -->
+  <div class="workspace">
+    <!-- Panel Izquierdo: Formulario -->
+    <aside class="editor-pane" id="editor-form">
+      <!-- Datos Globales -->
+      <details open class="card">
+        <summary>1. Datos de Contacto y Tecnologías (Global)</summary>
+        <div class="card-body">
+          <label>WhatsApp (con código país, sin +)</label>
+          <input type="text" id="global-whatsapp" oninput="updateGlobal('whatsappNumber', this.value)" />
+
+          <label>Correo electrónico</label>
+          <input type="email" id="global-email" oninput="updateGlobal('email', this.value)" />
+
+          <label>URL de GitHub</label>
+          <input type="url" id="global-github" oninput="updateGlobal('github', this.value)" />
+
+          <label>Tecnologías / Stack (separadas por coma)</label>
+          <input type="text" id="global-stack" oninput="updateStack(this.value)" />
+        </div>
+      </details>
+
+      <!-- Hero -->
+      <details open class="card">
+        <summary>2. Portada / Hero (<span class="lang-label">ES</span>)</summary>
+        <div class="card-body">
+          <label>Etiqueta superior (Badge)</label>
+          <input type="text" data-path="hero.badge" oninput="updateField(this)" />
+
+          <label>Título principal</label>
+          <textarea rows="2" data-path="hero.title" oninput="updateField(this)"></textarea>
+
+          <label>Subtítulo</label>
+          <textarea rows="3" data-path="hero.subtitle" oninput="updateField(this)"></textarea>
+
+          <div class="row-2">
+            <div>
+              <label>Botón principal</label>
+              <input type="text" data-path="hero.ctaPrimary" oninput="updateField(this)" />
+            </div>
+            <div>
+              <label>Botón WhatsApp</label>
+              <input type="text" data-path="hero.ctaWhatsapp" oninput="updateField(this)" />
+            </div>
+          </div>
+
+          <label>Mensaje predeterminado de WhatsApp</label>
+          <input type="text" data-path="hero.whatsappMessage" oninput="updateField(this)" />
+        </div>
+      </details>
+
+      <!-- Proyectos -->
+      <details open class="card">
+        <summary>3. Proyectos (<span class="lang-label">ES</span>)</summary>
+        <div class="card-body">
+          <label>Título de sección</label>
+          <input type="text" data-path="projectsSection.title" oninput="updateField(this)" />
+
+          <label>Subtítulo de sección</label>
+          <input type="text" data-path="projectsSection.subtitle" oninput="updateField(this)" />
+
+          <div id="projects-editor-list" class="items-list"></div>
+
+          <button type="button" class="btn btn-add" onclick="addProject()">+ Agregar nuevo proyecto</button>
+        </div>
+      </details>
+
+      <!-- Servicios -->
+      <details class="card">
+        <summary>4. Servicios (<span class="lang-label">ES</span>)</summary>
+        <div class="card-body">
+          <label>Título de sección</label>
+          <input type="text" data-path="servicesSection.title" oninput="updateField(this)" />
+
+          <div id="services-editor-list" class="items-list"></div>
+          <button type="button" class="btn btn-add" onclick="addService()">+ Agregar servicio</button>
+        </div>
+      </details>
+
+      <!-- Sobre mí y Contacto -->
+      <details class="card">
+        <summary>5. Sobre mí, Contacto y Pie de página (<span class="lang-label">ES</span>)</summary>
+        <div class="card-body">
+          <label>Título Sobre mí</label>
+          <input type="text" data-path="aboutSection.title" oninput="updateField(this)" />
+
+          <label>Texto Sobre mí</label>
+          <textarea rows="4" data-path="aboutSection.text" oninput="updateField(this)"></textarea>
+
+          <label>Título Contacto</label>
+          <input type="text" data-path="contactSection.title" oninput="updateField(this)" />
+
+          <label>Subtítulo Contacto</label>
+          <input type="text" data-path="contactSection.subtitle" oninput="updateField(this)" />
+
+          <label>Texto del Footer</label>
+          <input type="text" data-path="footer" oninput="updateField(this)" />
+        </div>
+      </details>
+    </aside>
+
+    <!-- Panel Derecho: Vista Previa en Vivo -->
+    <main class="preview-pane">
+      <div class="preview-bar">
+        <span>Vista previa en tiempo real</span>
+        <div class="device-btns">
+          <button class="active" onclick="setPreviewWidth('100%', this)">Escritorio</button>
+          <button onclick="setPreviewWidth('390px', this)">Móvil</button>
+        </div>
+      </div>
+      <div class="iframe-wrapper">
+        <iframe id="preview-frame" src="index.html"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
