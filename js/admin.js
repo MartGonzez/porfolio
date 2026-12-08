@@ -1,10 +1,8 @@
-// Clon editable en memoria basado en PORTFOLIO_DATA
 let editableData = JSON.parse(JSON.stringify(PORTFOLIO_DATA));
 let activeLang = "es";
 
 const iframe = document.getElementById("preview-frame");
 
-// Inyecta los cambios en tiempo real dentro del iframe sin necesidad de recargar archivos
 function syncPreview() {
   const win = iframe.contentWindow;
   if (!win || !win.PORTFOLIO_DATA) return;
@@ -37,7 +35,7 @@ function populateForm() {
   document.getElementById("global-github").value = editableData.contact.github;
   document.getElementById("global-stack").value = editableData.stack.join(", ");
 
-  // Campos simples con data-path
+  // Campos simples por idioma
   const langObj = editableData[activeLang];
   document.querySelectorAll("[data-path]").forEach((input) => {
     const keys = input.dataset.path.split(".");
@@ -73,28 +71,29 @@ function updateField(input) {
   syncPreview();
 }
 
-/* --- Editor de Proyectos --- */
+/* --- Editor de Proyectos (Compartidos + Textos por idioma) --- */
 function renderProjectsEditor() {
   const list = document.getElementById("projects-editor-list");
-  const projects = editableData[activeLang].projects;
+  const projects = editableData.projects;
 
   list.innerHTML = projects
-    .map(
-      (p, idx) => `
+    .map((p, idx) => {
+      const localized = p[activeLang];
+      return `
       <div class="sub-item">
         <div class="sub-item-header">
-          <span>Proyecto #${idx + 1}: ${p.title || "Sin título"}</span>
-          <button type="button" class="btn-del" onclick="removeProject(${idx})">Eliminar</button>
+          <span>Proyecto #${idx + 1}: ${localized.title || "Sin título"}</span>
+          <button type="button" class="btn-del" onclick="removeProject(${idx})">Eliminar (ambos idiomas)</button>
         </div>
 
         <div class="row-2">
           <div>
-            <label>Nombre</label>
-            <input type="text" value="${escapeAttr(p.title)}" oninput="updateProject(${idx}, 'title', this.value)" />
+            <label>Nombre (${activeLang.toUpperCase()})</label>
+            <input type="text" value="${escapeAttr(localized.title)}" oninput="updateProjectText(${idx}, 'title', this.value)" />
           </div>
           <div>
-            <label>Categoría filtro</label>
-            <select onchange="updateProject(${idx}, 'category', this.value)">
+            <label>Categoría filtro (Compartido)</label>
+            <select onchange="updateProjectShared(${idx}, 'category', this.value)">
               <option value="saas" ${p.category === "saas" ? "selected" : ""}>Sistemas y SaaS</option>
               <option value="web" ${p.category === "web" ? "selected" : ""}>Webs Comerciales</option>
               <option value="apps" ${p.category === "apps" ? "selected" : ""}>Apps y Utilidades</option>
@@ -102,41 +101,46 @@ function renderProjectsEditor() {
           </div>
         </div>
 
-        <label>Subtítulo de categoría</label>
-        <input type="text" value="${escapeAttr(p.categoryLabel)}" oninput="updateProject(${idx}, 'categoryLabel', this.value)" />
+        <label>Subtítulo de categoría (${activeLang.toUpperCase()})</label>
+        <input type="text" value="${escapeAttr(localized.categoryLabel)}" oninput="updateProjectText(${idx}, 'categoryLabel', this.value)" />
 
-        <label>Descripción</label>
-        <textarea rows="3" oninput="updateProject(${idx}, 'description', this.value)">${p.description}</textarea>
+        <label>Descripción (${activeLang.toUpperCase()})</label>
+        <textarea rows="3" oninput="updateProjectText(${idx}, 'description', this.value)">${localized.description}</textarea>
 
-        <label>Etiquetas / Tecnologías (separadas por coma)</label>
+        <label>Etiquetas / Tecnologías (Compartido, separadas por coma)</label>
         <input type="text" value="${escapeAttr(p.tags.join(", "))}" oninput="updateProjectTags(${idx}, this.value)" />
 
         <div class="row-2">
           <div>
-            <label>Enlace en vivo (URL)</label>
-            <input type="text" value="${escapeAttr(p.liveUrl)}" placeholder="https://..." oninput="updateProject(${idx}, 'liveUrl', this.value)" />
+            <label>Enlace en vivo (Compartido)</label>
+            <input type="text" value="${escapeAttr(p.liveUrl)}" placeholder="https://..." oninput="updateProjectShared(${idx}, 'liveUrl', this.value)" />
           </div>
           <div>
-            <label>Enlace Código / Repo</label>
-            <input type="text" value="${escapeAttr(p.repoUrl)}" placeholder="https://github.com/..." oninput="updateProject(${idx}, 'repoUrl', this.value)" />
+            <label>Enlace Código / Repo (Compartido)</label>
+            <input type="text" value="${escapeAttr(p.repoUrl)}" placeholder="https://github.com/..." oninput="updateProjectShared(${idx}, 'repoUrl', this.value)" />
           </div>
         </div>
 
-        <label>Ruta de imagen (ej: assets/img/foto.png)</label>
-        <input type="text" value="${escapeAttr(p.image)}" placeholder="Opcional" oninput="updateProject(${idx}, 'image', this.value)" />
+        <label>Ruta de imagen (Compartido, ej: assets/img/foto.png)</label>
+        <input type="text" value="${escapeAttr(p.image)}" placeholder="Opcional" oninput="updateProjectShared(${idx}, 'image', this.value)" />
       </div>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
-function updateProject(index, field, value) {
-  editableData[activeLang].projects[index][field] = value;
+function updateProjectText(index, field, value) {
+  editableData.projects[index][activeLang][field] = value;
+  syncPreview();
+}
+
+function updateProjectShared(index, field, value) {
+  editableData.projects[index][field] = value;
   syncPreview();
 }
 
 function updateProjectTags(index, value) {
-  editableData[activeLang].projects[index].tags = value
+  editableData.projects[index].tags = value
     .split(",")
     .map((t) => t.trim())
     .filter(Boolean);
@@ -144,23 +148,29 @@ function updateProjectTags(index, value) {
 }
 
 function addProject() {
-  const newProj = {
-    title: activeLang === "es" ? "Nuevo Proyecto" : "New Project",
+  editableData.projects.push({
     category: "saas",
-    categoryLabel: activeLang === "es" ? "Sistema Web" : "Web System",
-    description: activeLang === "es" ? "Descripción del proyecto..." : "Project description...",
     tags: ["JavaScript", "Firebase"],
     liveUrl: "",
     repoUrl: "",
-    image: ""
-  };
-  editableData[activeLang].projects.push(newProj);
+    image: "",
+    es: {
+      title: "Nuevo Proyecto",
+      categoryLabel: "Sistema Web",
+      description: "Descripción del proyecto en español..."
+    },
+    en: {
+      title: "New Project",
+      categoryLabel: "Web System",
+      description: "Project description in English..."
+    }
+  });
   renderProjectsEditor();
   syncPreview();
 }
 
 function removeProject(index) {
-  editableData[activeLang].projects.splice(index, 1);
+  editableData.projects.splice(index, 1);
   renderProjectsEditor();
   syncPreview();
 }
