@@ -10,6 +10,112 @@ const PORTFOLIO_DATA = {
     "Astro", "Firebase", "C#", "Git & GitHub", "Vercel"
   ],
 
+  // Lista única de proyectos compartida entre Español e Inglés
+  projects: [
+    {
+      category: "saas",
+      tags: ["JavaScript", "Firebase", "Mercado Pago", "Android"],
+      liveUrl: "https://www.tupymeonline.cl",
+      repoUrl: "",
+      image: "",
+      es: {
+        title: "TuPymeOnline",
+        categoryLabel: "Plataforma SaaS & App Android",
+        description: "Sistema integral de gestión financiera, ventas, gastos, inventario, entregas y deudores para pymes. Incluye suscripciones automáticas con Mercado Pago y app publicada en Google Play."
+      },
+      en: {
+        title: "TuPymeOnline",
+        categoryLabel: "SaaS Platform & Android App",
+        description: "All-in-one financial, sales, expense, inventory, delivery, and accounts receivable management platform for SMBs. Features automated subscriptions and a published Google Play Android app."
+      }
+    },
+    {
+      category: "saas",
+      tags: ["HTML/CSS/JS", "Firebase", "QR Dinámico", "SaaS"],
+      liveUrl: "https://www.citafacil.cl",
+      repoUrl: "",
+      image: "",
+      es: {
+        title: "CitaFácil",
+        categoryLabel: "SaaS de Agendamiento",
+        description: "Plataforma de reserva de horas online para barberías y negocios de servicios. Permite gestionar múltiples profesionales, horarios independientes, panel administrativo y códigos QR."
+      },
+      en: {
+        title: "CitaFácil",
+        categoryLabel: "Appointment Booking SaaS",
+        description: "Online scheduling platform for barbershops and local service businesses. Supports multi-staff calendars, independent working hours, admin dashboard, and custom QR codes."
+      }
+    },
+    {
+      category: "web",
+      tags: ["HTML/CSS/JS", "Landing Page", "Gestión de Leads"],
+      liveUrl: "",
+      repoUrl: "",
+      image: "",
+      es: {
+        title: "Sinergia Asesores",
+        categoryLabel: "Web Corporativa & CRM de Leads",
+        description: "Identidad visual, configuración de dominio .cl, correos corporativos, landing page de captación con encuesta de segmentación y panel privado para seguimiento de prospectos."
+      },
+      en: {
+        title: "Sinergia Asesores",
+        categoryLabel: "Corporate Website & Lead CRM",
+        description: "Brand identity, custom domain & corporate email setup, lead-generation landing page with segmentation survey, and a private prospect tracking dashboard."
+      }
+    },
+    {
+      category: "apps",
+      tags: ["JavaScript", "Procesamiento Media", "Vercel"],
+      liveUrl: "https://fileconverter.blog",
+      repoUrl: "",
+      image: "",
+      es: {
+        title: "FileConverter",
+        categoryLabel: "Herramienta Web Multiformato",
+        description: "Aplicación web gratuita para convertir imágenes, audio y video directamente desde el navegador con interfaz rápida y optimizada."
+      },
+      en: {
+        title: "FileConverter",
+        categoryLabel: "Multiformat Web Utility",
+        description: "Free browser-based tool to convert images, audio, and video files quickly with a clean, responsive user interface."
+      }
+    },
+    {
+      category: "apps",
+      tags: ["PWA", "JavaScript", "Chart.js", "GitHub Pages"],
+      liveUrl: "https://martgonzez.github.io/Fitness-app/",
+      repoUrl: "https://github.com/MartGonzez/Fitness-app",
+      image: "",
+      es: {
+        title: "FitHome PWA",
+        categoryLabel: "Progressive Web App",
+        description: "Aplicación web instalable para entrenamiento en casa con calculadora de macronutrientes, generador de rutinas semanales, registro de hidratación y gráficos de progreso."
+      },
+      en: {
+        title: "FitHome PWA",
+        categoryLabel: "Progressive Web App",
+        description: "Installable home fitness web app featuring a macro calculator, weekly workout generator, hydration tracker, and weight progress charts."
+      }
+    },
+    {
+      category: "apps",
+      tags: ["JavaScript", "EmulatorJS", "UI Custom"],
+      liveUrl: "",
+      repoUrl: "https://github.com/MartGonzez",
+      image: "",
+      es: {
+        title: "Emulador Multi-Consola Web",
+        categoryLabel: "Aplicación Web Retro",
+        description: "Interfaz web con estética gamer y guías dinámicas de controles por consola para ejecutar juegos de GBA, NES, SNES, Sega y N64 en el navegador."
+      },
+      en: {
+        title: "Web Multi-Console Emulator",
+        categoryLabel: "Retro Gaming Web App",
+        description: "Browser-based retro gaming interface with dynamic per-console control guides supporting GBA, NES, SNES, Sega, and N64."
+      }
+    }
+  ],
+
   es: {
     nav: {
       projects: "Proyectos",
@@ -37,68 +143,6 @@ const PORTFOLIO_DATA = {
       viewLive: "Ver en vivo →",
       viewCode: "Código / Info"
     },
-    projects: [
-      {
-        title: "TuPymeOnline",
-        category: "saas",
-        categoryLabel: "Plataforma SaaS & App Android",
-        description: "Sistema integral de gestión financiera, ventas, gastos, inventario, entregas y deudores para pymes. Incluye suscripciones automáticas con Mercado Pago y app publicada en Google Play.",
-        tags: ["JavaScript", "Firebase", "Mercado Pago", "Android"],
-        liveUrl: "https://www.tupymeonline.cl",
-        repoUrl: "",
-        image: "" // Ej: "assets/img/tupyme.png"
-      },
-      {
-        title: "CitaFácil",
-        category: "saas",
-        categoryLabel: "SaaS de Agendamiento",
-        description: "Plataforma de reserva de horas online para barberías y negocios de servicios. Permite gestionar múltiples profesionales, horarios independientes, panel administrativo y códigos QR.",
-        tags: ["HTML/CSS/JS", "Firebase", "QR Dinámico", "SaaS"],
-        liveUrl: "https://www.citafacil.cl",
-        repoUrl: "",
-        image: ""
-      },
-      {
-        title: "Sinergia Asesores",
-        category: "web",
-        categoryLabel: "Web Corporativa & CRM de Leads",
-        description: "Identidad visual, configuración de dominio .cl, correos corporativos, landing page de captación con encuesta de segmentación y panel privado para seguimiento de prospectos.",
-        tags: ["HTML/CSS/JS", "Landing Page", "Gestión de Leads"],
-        liveUrl: "",
-        repoUrl: "",
-        image: ""
-      },
-      {
-        title: "FileConverter",
-        category: "apps",
-        categoryLabel: "Herramienta Web Multiformato",
-        description: "Aplicación web gratuita para convertir imágenes, audio y video directamente desde el navegador con interfaz rápida y optimizada.",
-        tags: ["JavaScript", "Procesamiento Media", "Vercel"],
-        liveUrl: "https://fileconverter.blog",
-        repoUrl: "",
-        image: ""
-      },
-      {
-        title: "FitHome PWA",
-        category: "apps",
-        categoryLabel: "Progressive Web App",
-        description: "Aplicación web instalable para entrenamiento en casa con calculadora de macronutrientes, generador de rutinas semanales, registro de hidratación y gráficos de progreso.",
-        tags: ["PWA", "JavaScript", "Chart.js", "GitHub Pages"],
-        liveUrl: "https://martgonzez.github.io/Fitness-app/",
-        repoUrl: "https://github.com/MartGonzez/Fitness-app",
-        image: ""
-      },
-      {
-        title: "Emulador Multi-Consola Web",
-        category: "apps",
-        categoryLabel: "Aplicación Web Retro",
-        description: "Interfaz web con estética gamer y guías dinámicas de controles por consola para ejecutar juegos de GBA, NES, SNES, Sega y N64 en el navegador.",
-        tags: ["JavaScript", "EmulatorJS", "UI Custom"],
-        liveUrl: "",
-        repoUrl: "https://github.com/MartGonzez",
-        image: ""
-      }
-    ],
     servicesSection: {
       title: "Qué puedo construir para ti",
       items: [
@@ -157,68 +201,6 @@ const PORTFOLIO_DATA = {
       viewLive: "Live Demo →",
       viewCode: "Code / Info"
     },
-    projects: [
-      {
-        title: "TuPymeOnline",
-        category: "saas",
-        categoryLabel: "SaaS Platform & Android App",
-        description: "All-in-one financial, sales, expense, inventory, delivery, and accounts receivable management platform for SMBs. Features automated subscriptions and a published Google Play Android app.",
-        tags: ["JavaScript", "Firebase", "Payments API", "Android"],
-        liveUrl: "https://www.tupymeonline.cl",
-        repoUrl: "",
-        image: ""
-      },
-      {
-        title: "CitaFácil",
-        category: "saas",
-        categoryLabel: "Appointment Booking SaaS",
-        description: "Online scheduling platform for barbershops and local service businesses. Supports multi-staff calendars, independent working hours, admin dashboard, and custom QR codes.",
-        tags: ["HTML/CSS/JS", "Firebase", "Dynamic QR", "SaaS"],
-        liveUrl: "https://www.citafacil.cl",
-        repoUrl: "",
-        image: ""
-      },
-      {
-        title: "Sinergia Asesores",
-        category: "web",
-        categoryLabel: "Corporate Website & Lead CRM",
-        description: "Brand identity, custom domain & corporate email setup, lead-generation landing page with segmentation survey, and a private prospect tracking dashboard.",
-        tags: ["HTML/CSS/JS", "Landing Page", "Lead Tracking"],
-        liveUrl: "",
-        repoUrl: "",
-        image: ""
-      },
-      {
-        title: "FileConverter",
-        category: "apps",
-        categoryLabel: "Multiformat Web Utility",
-        description: "Free browser-based tool to convert images, audio, and video files quickly with a clean, responsive user interface.",
-        tags: ["JavaScript", "Media Processing", "Vercel"],
-        liveUrl: "https://fileconverter.blog",
-        repoUrl: "",
-        image: ""
-      },
-      {
-        title: "FitHome PWA",
-        category: "apps",
-        categoryLabel: "Progressive Web App",
-        description: "Installable home fitness web app featuring a macro calculator, weekly workout generator, hydration tracker, and weight progress charts.",
-        tags: ["PWA", "JavaScript", "Chart.js", "GitHub Pages"],
-        liveUrl: "https://martgonzez.github.io/Fitness-app/",
-        repoUrl: "https://github.com/MartGonzez/Fitness-app",
-        image: ""
-      },
-      {
-        title: "Web Multi-Console Emulator",
-        category: "apps",
-        categoryLabel: "Retro Gaming Web App",
-        description: "Browser-based retro gaming interface with dynamic per-console control guides supporting GBA, NES, SNES, Sega, and N64.",
-        tags: ["JavaScript", "EmulatorJS", "Custom UI"],
-        liveUrl: "",
-        repoUrl: "https://github.com/MartGonzez",
-        image: ""
-      }
-    ],
     servicesSection: {
       title: "What I Can Build For You",
       items: [
