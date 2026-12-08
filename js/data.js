@@ -27,7 +27,6 @@ const PORTFOLIO_DATA = {
       ],
       "liveUrl": "https://www.tupymeonline.cl",
       "repoUrl": "",
-      "image": "",
       "es": {
         "title": "TuPymeOnline",
         "categoryLabel": "Plataforma SaaS & App Android",
@@ -37,7 +36,11 @@ const PORTFOLIO_DATA = {
         "title": "TuPymeOnline",
         "categoryLabel": "SaaS Platform & Android App",
         "description": "All-in-one financial, sales, expense, inventory, delivery, and accounts receivable management platform for SMBs. Features automated subscriptions and a published Google Play Android app."
-      }
+      },
+      "images": [
+        "assets/img/Fitnessapp1.png",
+        "assets/img/Fitnessapp2.png"
+      ]
     },
     {
       "featured": true,
@@ -50,7 +53,6 @@ const PORTFOLIO_DATA = {
       ],
       "liveUrl": "https://www.citafacil.cl",
       "repoUrl": "",
-      "image": "",
       "es": {
         "title": "CitaFácil",
         "categoryLabel": "SaaS de Agendamiento",
@@ -60,7 +62,12 @@ const PORTFOLIO_DATA = {
         "title": "CitaFácil",
         "categoryLabel": "Appointment Booking SaaS",
         "description": "Online scheduling platform for barbershops and local service businesses. Supports multi-staff calendars, independent working hours, admin dashboard, and custom QR codes."
-      }
+      },
+      "images": [
+        "assets/img/Citafacil1.png",
+        "assets/img/Citafacil2.png",
+        "assets/img/Citafacil3.png"
+      ]
     },
     {
       "featured": false,
@@ -72,7 +79,6 @@ const PORTFOLIO_DATA = {
       ],
       "liveUrl": "https://fileconverter.blog",
       "repoUrl": "",
-      "image": "",
       "es": {
         "title": "FileConverter",
         "categoryLabel": "Herramienta Web Multiformato",
@@ -82,7 +88,10 @@ const PORTFOLIO_DATA = {
         "title": "FileConverter",
         "categoryLabel": "Multiformat Web Utility",
         "description": "Free browser-based tool to convert images, audio, and video files quickly with a clean, responsive user interface."
-      }
+      },
+      "images": [
+        "assets/img/Fileconverter.png"
+      ]
     },
     {
       "featured": false,
@@ -95,7 +104,6 @@ const PORTFOLIO_DATA = {
       ],
       "liveUrl": "https://martgonzez.github.io/Fitness-app/",
       "repoUrl": "https://github.com/MartGonzez/Fitness-app",
-      "image": "",
       "es": {
         "title": "FitHome PWA",
         "categoryLabel": "Progressive Web App",
@@ -105,7 +113,12 @@ const PORTFOLIO_DATA = {
         "title": "FitHome PWA",
         "categoryLabel": "Progressive Web App",
         "description": "Installable home fitness web app featuring a macro calculator, weekly workout generator, hydration tracker, and weight progress charts."
-      }
+      },
+      "images": [
+        "assets/img/Fitnessapp1.png",
+        "assets/img/Fitnessapp2.png",
+        "assets/img/Fitnessapp3.png"
+      ]
     },
     {
       "featured": false,
@@ -117,7 +130,6 @@ const PORTFOLIO_DATA = {
       ],
       "liveUrl": "https://martgonzez.github.io/Retro-Emulator/",
       "repoUrl": "https://github.com/MartGonzez",
-      "image": "",
       "es": {
         "title": "Emulador Multi-Consola Web",
         "categoryLabel": "Aplicación Web Retro",
@@ -127,7 +139,10 @@ const PORTFOLIO_DATA = {
         "title": "Web Multi-Console Emulator",
         "categoryLabel": "Retro Gaming Web App",
         "description": "Browser-based retro gaming interface with dynamic per-console control guides supporting GBA, NES, SNES, Sega, and N64."
-      }
+      },
+      "images": [
+        "assets/img/EmulatorWeb.png"
+      ]
     },
     {
       "featured": false,
@@ -141,7 +156,6 @@ const PORTFOLIO_DATA = {
       ],
       "liveUrl": "https://restaurantplantilla.vercel.app",
       "repoUrl": "",
-      "image": "",
       "es": {
         "title": "Carta Digital & Web para Restaurantes",
         "categoryLabel": "Plantilla Web & Menú QR Autoadministrable",
@@ -151,7 +165,11 @@ const PORTFOLIO_DATA = {
         "title": "New ProjectDigital Menu & Restaurant Website",
         "categoryLabel": "Web Template & Editable QR Menu",
         "description": "Responsive website and digital menu built for restaurants, cafés, and local food businesses. Optimized for table QR code scanning, featuring fast category filtering, clear dish and pricing layouts, a visual editor to update menu items without reprinting costs, and direct WhatsApp ordering and reservation links."
-      }
+      },
+      "images": [
+        "assets/img/Restaruant1.png",
+        "assets/img/Restaruant2.png"
+      ]
     }
   ],
   "es": {
