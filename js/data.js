@@ -38,8 +38,8 @@ const PORTFOLIO_DATA = {
         "description": "All-in-one financial, sales, expense, inventory, delivery, and accounts receivable management platform for SMBs. Features automated subscriptions and a published Google Play Android app."
       },
       "images": [
-        "assets/img/Fitnessapp1.png",
-        "assets/img/Fitnessapp2.png"
+        "assets/img/Tupymeonline1.png",
+        "assets/img/Tupymeonline2.png"
       ]
     },
     {
