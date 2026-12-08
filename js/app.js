@@ -17,7 +17,6 @@ function setLanguage(lang) {
   localStorage.setItem("portfolio_lang", lang);
   document.documentElement.lang = lang;
 
-  // Actualiza parámetro en URL sin recargar (útil para copiar y enviar el link en ese idioma)
   const url = new URL(window.location);
   url.searchParams.set("lang", lang);
   window.history.replaceState({}, "", url);
@@ -61,7 +60,6 @@ function renderPortfolio() {
     btn.textContent = label;
     btn.onclick = () => {
       currentFilter = key;
-      renderProjects();
       renderPortfolio();
     };
     filterBar.appendChild(btn);
@@ -71,8 +69,7 @@ function renderPortfolio() {
 
   // Services
   document.getElementById("services-title").textContent = data.servicesSection.title;
-  const servicesGrid = document.getElementById("services-grid");
-  servicesGrid.innerHTML = data.servicesSection.items
+  document.getElementById("services-grid").innerHTML = data.servicesSection.items
     .map(
       (s) => `
       <div class="service-card">
@@ -104,35 +101,37 @@ function renderPortfolio() {
 }
 
 function renderProjects() {
-  const data = PORTFOLIO_DATA[currentLang];
+  const labels = PORTFOLIO_DATA[currentLang].projectsSection;
   const grid = document.getElementById("projects-grid");
 
   const filtered =
     currentFilter === "all"
-      ? data.projects
-      : data.projects.filter((p) => p.category === currentFilter);
+      ? PORTFOLIO_DATA.projects
+      : PORTFOLIO_DATA.projects.filter((p) => p.category === currentFilter);
 
   grid.innerHTML = filtered
     .map((project) => {
+      const text = project[currentLang];
+
       const thumbHtml = project.image
-        ? `<img src="${project.image}" alt="${project.title}" loading="lazy" />`
-        : `<span class="project-placeholder">${project.title}</span>`;
+        ? `<img src="${project.image}" alt="${text.title}" loading="lazy" />`
+        : `<span class="project-placeholder">${text.title}</span>`;
 
       const liveLink = project.liveUrl
-        ? `<a href="${project.liveUrl}" target="_blank" rel="noopener">${data.projectsSection.viewLive}</a>`
+        ? `<a href="${project.liveUrl}" target="_blank" rel="noopener">${labels.viewLive}</a>`
         : "";
 
       const repoLink = project.repoUrl
-        ? `<a href="${project.repoUrl}" target="_blank" rel="noopener">${data.projectsSection.viewCode}</a>`
+        ? `<a href="${project.repoUrl}" target="_blank" rel="noopener">${labels.viewCode}</a>`
         : "";
 
       return `
         <article class="project-card">
           <div class="project-thumb">${thumbHtml}</div>
           <div class="project-body">
-            <span class="project-category">${project.categoryLabel}</span>
-            <h3>${project.title}</h3>
-            <p>${project.description}</p>
+            <span class="project-category">${text.categoryLabel}</span>
+            <h3>${text.title}</h3>
+            <p>${text.description}</p>
             <div class="tech-tags">
               ${project.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
             </div>
