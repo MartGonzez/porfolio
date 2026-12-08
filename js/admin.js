@@ -61,6 +61,14 @@ const SOURCE_DATA = typeof PORTFOLIO_DATA !== "undefined" ? PORTFOLIO_DATA : FAL
 let editableData = JSON.parse(JSON.stringify(SOURCE_DATA));
 let activeLang = "es";
 
+// Normaliza proyectos antiguos que usaban "image" a "images"
+editableData.projects.forEach((p) => {
+  if (!Array.isArray(p.images)) {
+    p.images = p.image ? [p.image] : [];
+    delete p.image;
+  }
+});
+
 const iframe = document.getElementById("preview-frame");
 
 function syncPreview() {
@@ -131,6 +139,7 @@ function updateField(input) {
   syncPreview();
 }
 
+/* --- Editor de Proyectos y Galería de Imágenes --- */
 function renderProjectsEditor() {
   const list = document.getElementById("projects-editor-list");
   if (!list) return;
@@ -139,6 +148,27 @@ function renderProjectsEditor() {
   list.innerHTML = projects
     .map((p, idx) => {
       const localized = p[activeLang] || { title: "", categoryLabel: "", description: "" };
+      const imgs = p.images || [];
+
+      const imagesHtml = imgs
+        .map(
+          (imgPath, imgIdx) => `
+          <div style="display:flex;gap:0.35rem;align-items:center;margin-top:0.35rem;">
+            <span style="font-size:0.72rem;min-width:58px;color:${imgIdx === 0 ? "#f59e0b" : "#94a3b8"};font-weight:700;">
+              ${imgIdx === 0 ? "★ Portada" : `Img #${imgIdx + 1}`}
+            </span>
+            <input type="text" value="${escapeAttr(imgPath)}" placeholder="assets/img/captura.png" oninput="updateProjectImage(${idx}, ${imgIdx}, this.value)" />
+            ${
+              imgIdx > 0
+                ? `<button type="button" class="btn-del" style="background:rgba(245,158,11,0.18);color:#fcd34d;" title="Hacer portada" onclick="makeCoverImage(${idx}, ${imgIdx})">★</button>`
+                : ""
+            }
+            <button type="button" class="btn-del" title="Quitar imagen" onclick="removeProjectImage(${idx}, ${imgIdx})">✕</button>
+          </div>
+        `
+        )
+        .join("");
+
       return `
       <div class="sub-item">
         <div class="sub-item-header">
@@ -186,12 +216,43 @@ function renderProjectsEditor() {
           </div>
         </div>
 
-        <label>Ruta de imagen (Compartido, ej: assets/img/foto.png)</label>
-        <input type="text" value="${escapeAttr(p.image)}" placeholder="Opcional" oninput="updateProjectShared(${idx}, 'image', this.value)" />
+        <div style="margin-top:0.35rem;">
+          <label>Imágenes del carrusel (Compartido — la #1 es la portada)</label>
+          ${imagesHtml}
+          <button type="button" class="btn btn-add" style="padding:0.35rem;font-size:0.78rem;" onclick="addProjectImage(${idx})">+ Agregar imagen</button>
+        </div>
       </div>
     `;
     })
     .join("");
+}
+
+function addProjectImage(projectIdx) {
+  if (!Array.isArray(editableData.projects[projectIdx].images)) {
+    editableData.projects[projectIdx].images = [];
+  }
+  editableData.projects[projectIdx].images.push("assets/img/");
+  renderProjectsEditor();
+  syncPreview();
+}
+
+function updateProjectImage(projectIdx, imgIdx, value) {
+  editableData.projects[projectIdx].images[imgIdx] = value;
+  syncPreview();
+}
+
+function makeCoverImage(projectIdx, imgIdx) {
+  const imgs = editableData.projects[projectIdx].images;
+  const [selected] = imgs.splice(imgIdx, 1);
+  imgs.unshift(selected);
+  renderProjectsEditor();
+  syncPreview();
+}
+
+function removeProjectImage(projectIdx, imgIdx) {
+  editableData.projects[projectIdx].images.splice(imgIdx, 1);
+  renderProjectsEditor();
+  syncPreview();
 }
 
 function updateProjectText(index, field, value) {
@@ -219,7 +280,7 @@ function addProject() {
     tags: ["JavaScript", "Firebase"],
     liveUrl: "",
     repoUrl: "",
-    image: "",
+    images: [],
     es: { title: "Nuevo Proyecto", categoryLabel: "Sistema Web", description: "Descripción del proyecto en español..." },
     en: { title: "New Project", categoryLabel: "Web System", description: "Project description in English..." }
   });
@@ -233,6 +294,7 @@ function removeProject(index) {
   syncPreview();
 }
 
+/* --- Editor de Servicios --- */
 function renderServicesEditor() {
   const list = document.getElementById("services-editor-list");
   if (!list) return;
@@ -276,6 +338,7 @@ function removeService(index) {
   syncPreview();
 }
 
+/* --- Preview y Descarga --- */
 function setPreviewWidth(width, btn) {
   iframe.style.width = width;
   document.querySelectorAll(".device-btns button").forEach((b) => b.classList.remove("active"));
