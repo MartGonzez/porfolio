@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Martín Garriga | Full-Stack Developer</title>
+  <title>Martín Garriga — Desarrollo Web & Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#" class="logo">MG<span>.dev</span></a>
+      <a href="#" class="logo">Martín Garriga<span>.</span></a>
       <nav class="nav-links">
         <a href="#projects" data-i18n="nav.projects">Proyectos</a>
         <a href="#services" data-i18n="nav.services">Servicios</a>
@@ -24,9 +27,12 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero alineado a la izquierda, estilo editorial/estudio -->
     <section class="hero container">
-      <span class="badge" id="hero-badge"></span>
+      <div class="status-line">
+        <span class="status-dot"></span>
+        <span id="hero-badge"></span>
+      </div>
       <h1 id="hero-title"></h1>
       <p class="hero-subtitle" id="hero-subtitle"></p>
       <div class="hero-actions">
@@ -38,11 +44,17 @@
     <!-- Proyectos -->
     <section id="projects" class="section container">
       <div class="section-header">
-        <h2 id="projects-title"></h2>
-        <p id="projects-subtitle"></p>
+        <div>
+          <h2 id="projects-title"></h2>
+          <p id="projects-subtitle"></p>
+        </div>
+        <div class="filter-bar" id="filter-bar"></div>
       </div>
 
-      <div class="filter-bar" id="filter-bar"></div>
+      <!-- Destacados (TuPymeOnline y CitaFácil) -->
+      <div class="featured-grid" id="featured-grid"></div>
+
+      <!-- Resto de proyectos -->
       <div class="projects-grid" id="projects-grid"></div>
     </section>
 
@@ -56,24 +68,34 @@
 
     <!-- Sobre mí y Stack -->
     <section id="about" class="section container">
-      <div class="about-card">
-        <h2 id="about-title"></h2>
-        <p id="about-text"></p>
-        <div class="tech-tags" id="tech-stack"></div>
+      <div class="about-layout">
+        <div class="about-main">
+          <h2 id="about-title"></h2>
+          <p id="about-text"></p>
+        </div>
+        <div class="about-stack">
+          <span class="mono-label">STACK & HERRAMIENTAS</span>
+          <div class="tech-tags" id="tech-stack"></div>
+        </div>
       </div>
     </section>
 
     <!-- Contacto -->
-    <section id="contact" class="section container contact-section">
-      <h2 id="contact-title"></h2>
-      <p id="contact-subtitle"></p>
-      <div class="contact-links" id="contact-links"></div>
+    <section id="contact" class="section container">
+      <div class="contact-box">
+        <div>
+          <h2 id="contact-title"></h2>
+          <p id="contact-subtitle"></p>
+        </div>
+        <div class="contact-links" id="contact-links"></div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
+    <div class="container footer-content">
       <p id="footer-text"></p>
+      <span class="mono-label">CHILE · CL</span>
     </div>
   </footer>
 
