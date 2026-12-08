@@ -1,5 +1,6 @@
 let currentLang = "es";
 let currentFilter = "all";
+const carouselState = {};
 
 function detectInitialLanguage() {
   const params = new URLSearchParams(window.location.search);
@@ -25,6 +26,34 @@ function setLanguage(lang) {
   document.getElementById("btn-en").classList.toggle("active", lang === "en");
 
   renderPortfolio();
+}
+
+function getProjectImages(project) {
+  if (Array.isArray(project.images) && project.images.length > 0) {
+    return project.images.filter(Boolean);
+  }
+  // Compatibilidad por si quedó algún proyecto antiguo con "image"
+  if (project.image) return [project.image];
+  return [];
+}
+
+function changeSlide(projectIndex, step) {
+  const project = PORTFOLIO_DATA.projects[projectIndex];
+  const imgs = getProjectImages(project);
+  if (imgs.length <= 1) return;
+
+  const current = carouselState[projectIndex] || 0;
+  const next = (current + step + imgs.length) % imgs.length;
+  carouselState[projectIndex] = next;
+
+  const thumb = document.querySelector(`[data-carousel="${projectIndex}"]`);
+  if (!thumb) return;
+
+  const imgEl = thumb.querySelector("img");
+  const counterEl = thumb.querySelector(".carousel-counter");
+
+  if (imgEl) imgEl.src = imgs[next];
+  if (counterEl) counterEl.textContent = `${next + 1} / ${imgs.length}`;
 }
 
 function renderPortfolio() {
@@ -101,13 +130,32 @@ function renderPortfolio() {
   document.getElementById("footer-text").textContent = data.footer;
 }
 
-function buildProjectCard(project, isFeatured) {
+function buildProjectCard(project, projectIndex, isFeatured) {
   const labels = PORTFOLIO_DATA[currentLang].projectsSection;
   const text = project[currentLang];
+  const imgs = getProjectImages(project);
 
-  const thumbHtml = project.image
-    ? `<img src="${project.image}" alt="${text.title}" loading="lazy" />`
-    : `<span class="project-placeholder">${text.title}</span>`;
+  if (!carouselState[projectIndex] || carouselState[projectIndex] >= imgs.length) {
+    carouselState[projectIndex] = 0;
+  }
+  const activeIdx = carouselState[projectIndex];
+
+  let thumbHtml = `<span class="project-placeholder">${text.title}</span>`;
+  if (imgs.length > 0) {
+    const controlsHtml =
+      imgs.length > 1
+        ? `
+          <button type="button" class="carousel-btn carousel-prev" aria-label="Anterior" onclick="changeSlide(${projectIndex}, -1)">‹</button>
+          <button type="button" class="carousel-btn carousel-next" aria-label="Siguiente" onclick="changeSlide(${projectIndex}, 1)">›</button>
+          <span class="carousel-counter">${activeIdx + 1} / ${imgs.length}</span>
+        `
+        : "";
+
+    thumbHtml = `
+      <img src="${imgs[activeIdx]}" alt="${text.title}" loading="lazy" />
+      ${controlsHtml}
+    `;
+  }
 
   const liveLink = project.liveUrl
     ? `<a href="${project.liveUrl}" target="_blank" rel="noopener">${labels.viewLive}</a>`
@@ -119,7 +167,7 @@ function buildProjectCard(project, isFeatured) {
 
   return `
     <article class="project-card ${isFeatured ? "is-featured" : ""}">
-      <div class="project-thumb">${thumbHtml}</div>
+      <div class="project-thumb" data-carousel="${projectIndex}">${thumbHtml}</div>
       <div class="project-body">
         ${isFeatured ? `<span class="featured-badge">${labels.featuredTag || "DESTACADO"}</span>` : ""}
         <div class="project-meta">
@@ -140,16 +188,18 @@ function renderProjects() {
   const featuredGrid = document.getElementById("featured-grid");
   const regularGrid = document.getElementById("projects-grid");
 
+  const indexedProjects = PORTFOLIO_DATA.projects.map((p, idx) => ({ project: p, idx }));
+
   const filtered =
     currentFilter === "all"
-      ? PORTFOLIO_DATA.projects
-      : PORTFOLIO_DATA.projects.filter((p) => p.category === currentFilter);
+      ? indexedProjects
+      : indexedProjects.filter((item) => item.project.category === currentFilter);
 
-  const featured = filtered.filter((p) => p.featured);
-  const regular = filtered.filter((p) => !p.featured);
+  const featured = filtered.filter((item) => item.project.featured);
+  const regular = filtered.filter((item) => !item.project.featured);
 
-  featuredGrid.innerHTML = featured.map((p) => buildProjectCard(p, true)).join("");
-  regularGrid.innerHTML = regular.map((p) => buildProjectCard(p, false)).join("");
+  featuredGrid.innerHTML = featured.map((item) => buildProjectCard(item.project, item.idx, true)).join("");
+  regularGrid.innerHTML = regular.map((item) => buildProjectCard(item.project, item.idx, false)).join("");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
